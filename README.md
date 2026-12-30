@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-content-creator-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-content-creator-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,25 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Social Content Creator Agent** is a free, open-source AI agent skill. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+<h3>Five questions, then a post only you could write</h3>
+
+It interviews you first: five questions, your exact words. It has thirty worked first lines, weak next to strong, sorted by what
+you have. Then a script reads the draft against your answers and names what is made up. A captured run on
+`examples/interview/` (invented):
+
+```text
+$ python3 source_check.py draft-1.txt --notes notes.txt
+line 1: number not in your notes: 30
+line 1: claim not in your notes: studies show
+line 3: number not in your notes: 85
+line 5: quote not in your notes: This tool changed my business and my life
+line 5: name not in your notes: Dana Ferreira
+looked up 3 number(s), 1 name(s), 1 quote(s): 5 thing(s) without a source
+
+$ python3 source_check.py draft-2.txt --notes notes.txt
+looked up 9 number(s), 3 name(s), 2 quote(s): 0 thing(s) without a source
+```
 
 <h3>Threads that fit</h3>
 
@@ -55,14 +74,15 @@ You see the first lines it tried and why one won.
 
 <br clear="all">
 
-**What it won't do:** deciding the topic, the calendar or posting (use the [Social Media Manager Agent](https://github.com/bhaweshtibrewal/social-media-manager-agent)) or making the image (use the [Brand Designer Agent](https://github.com/bhaweshtibrewal/brand-designer-agent)).
+**What it won't do:** planning the week, the calendar or posting (use the [Social Media Manager Agent](https://github.com/bhaweshtibrewal/social-media-manager-agent)) or making the image (use the [Brand Designer Agent](https://github.com/bhaweshtibrewal/brand-designer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The agent works like a social content creator. It:
+The agent works like a social content creator. With no brief it asks five questions first (`references/hooks-playbook.md`)
+and checks the draft against the answers (`scripts/source_check.py`). It:
 
-1. Reads the brief and opens every source before writing.
+1. Reads the brief or the answers and opens every source before writing.
 2. Writes five hooks and picks the most specific true one.
 3. Writes the main post, then rewrites it for each platform: first comment, X thread, Instagram caption and reshare
    caption.
@@ -90,6 +110,7 @@ wrapped. To repeat them:
 ```bash
 git clone https://github.com/bhaweshtibrewal/social-content-creator-agent
 cd social-content-creator-agent/examples
+python3 -I ../skills/social-content-creator-agent/scripts/source_check.py interview/draft-1.txt --notes interview/notes.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x before/thread.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x after/thread.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py linkedin linkedin.txt
@@ -127,7 +148,7 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 ## First run
 
 On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/social-content-creator-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+`.crew/social-content-creator-agent.md`, or detects what it can from your project and asks at most 3 short questions with suggested
 defaults. It reads your channels, voice guide and recent posts, then asks which house punctuation rules apply and where the LinkedIn cut sits. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
 variable names.
 
@@ -136,19 +157,21 @@ variable names.
 1. The skill is one folder: `skills/social-content-creator-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus one standard-library script (`scripts/count_chars.py`) that only reads the files you
+4. The skill is Markdown plus two standard-library scripts (`scripts/count_chars.py`, `scripts/source_check.py`) that only read the files you
    give it. No binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- Work in short, plain sentences.
-- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Use only the facts in the brief, each with its source.
-- If the post needs a fact the brief does not have, stop and ask. Do not fill the gap.
-- One post, one idea: the brief's one point.
-- Visuals come from an approved template or from a brand designer. Never improvise the brand look.
+- Never invent facts, numbers, quotes or customers. A gap is asked about, never filled.
+- A quote is word for word and has that person's yes. So does a name.
+- One post, one idea.
+- Cut "excited to announce", "game changer", "in today's world", "unpopular opinion" and every "very".
+- No em dashes and no comma before the last "and", unless their own guide says so.
+- No hashtags unless asked. Then three at most, in CamelCase.
+- Every image has alt text. For Reddit write a fact sheet, never a ready post.
+- Never post, schedule or message anyone.
 
 </details>
 
@@ -304,6 +327,7 @@ Installer commands change between versions. If one fails, check it against your 
 skills/social-content-creator-agent/SKILL.md          the workflow (Agent Skills format)
 skills/social-content-creator-agent/references/   playbooks, templates and checklists the skill loads on demand
 skills/social-content-creator-agent/scripts/count_chars.py   X and LinkedIn character checks
+skills/social-content-creator-agent/scripts/source_check.py  what the draft says that the notes do not
 tests/                            standard-library tests (python3 -I tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style

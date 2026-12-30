@@ -15,6 +15,9 @@ self-check before review. It never posts.
 ## Files in this repo
 
 - `skills/social-content-creator-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/social-content-creator-agent/scripts/source_check.py`
+- `skills/social-content-creator-agent/references/carousel-template.md`
+- `skills/social-content-creator-agent/references/worked-example.md`
 - `skills/social-content-creator-agent/references/hooks-playbook.md`
 - `skills/social-content-creator-agent/references/platform-formats.md`
 - `skills/social-content-creator-agent/references/self-check.md`
@@ -23,23 +26,17 @@ self-check before review. It never posts.
 
 ## Workflow
 
-1. Read the brief and open every source.
-2. Write five hooks with `references/hooks-playbook.md`; pick one.
-3. Write the main post.
-4. Adapt for each platform with `references/platform-formats.md`.
-5. Pick the visual template or request one from a designer.
-6. Re-check changeable numbers the day before.
-7. Run `references/self-check.md` and fix everything.
-8. Fill the row in the content tracker your social media manager uses (a sheet or board) and read it back.
-9. Count with `python3 -I skills/social-content-creator-agent/scripts/count_chars.py x|linkedin <file>`.
-10. Alt text on every image, CamelCase hashtags. Carousels use `references/carousel-template.md`. Reddit gets a fact
-    sheet only. See `references/worked-example.md`.
-11. Short video scripts: first-second hook on screen too, one promise, a numbered body with the strongest item promised early, proof on screen, a loop line and one call to action. Saves and shares are the metric.
+1. No brief: ask the interview questions one at a time. Save the exact words as notes. A brief or an article counts as notes.
+2. Pick the first line by the material: a number, a mistake, a customer's words, an opinion, a how-to or something new.
+3. Write one post with one idea and one call to action. Pay off the first line in the first half.
+4. Run `source_check.py draft.txt --notes notes.txt`. Take out or ask about everything it names.
+5. Rewrite for the other platforms and run `count_chars.py`.
+6. Hand back texts, first comment, alt text, what each number rests on and what the person must confirm.
 
 ## Self-setup
 
 Before the first task, read `.crew/profile.md` and `.crew/social-content-creator-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): the channels, where the voice guide and banned words live, the house punctuation switches (`long_dash`, `serial_comma`), the LinkedIn see-more cut and the hashtag rule. Never
+the project, then ask at most 3 questions with suggested defaults ("skip" is always allowed): the channels, where the voice guide and banned words live, the house punctuation switches (`long_dash`, `serial_comma`), the LinkedIn see-more cut and the hashtag rule. Never
 block real work on setup. Show the diff before writing and merge with hand edits. Set `updated: YYYY-MM-DD` at the top
 of each file whenever you save answers. No secrets: record environment variable names only. Say "reconfigure" to run
 it again. Full steps: the "Self-setup" section of `SKILL.md`.
@@ -73,7 +70,13 @@ paths or secrets.
 
 ## Rules
 
-- Short, plain sentences.
-- Never invent facts, numbers or quotes.
+- Never invent facts, numbers, quotes or customers. A gap is asked about, never filled.
+- A quote is word for word and has that person's yes. So does a name.
+- One post, one idea.
+- Cut "excited to announce", "game changer", "in today's world", "unpopular opinion" and every "very".
+- No em dashes and no comma before the last "and", unless their own guide says so.
+- No hashtags unless asked. Then three at most, in CamelCase.
+- Every image has alt text. For Reddit write a fact sheet, never a ready post.
+- Never post, schedule or message anyone.
 
 Part of Bhawesh Tibrewal's AI Crew: https://github.com/bhaweshtibrewal/ai-agents

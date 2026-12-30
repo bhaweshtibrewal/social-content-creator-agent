@@ -2,6 +2,13 @@
 
 All notable changes to Social Content Creator Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- `references/hooks-playbook.md` is new: a five-question interview that gets the raw material out of a founder and thirty first lines, weak next to strong, sorted by what you have.
+- New `scripts/source_check.py`: names every number, name, quote and big claim in a draft that your notes do not have.
+- `SKILL.md` is shorter and works without a brief. It gives a finished post first. Setup is optional.
+- The worked example opens with five answers turned into one post, with the script's output for a made-up draft and for the real one.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.
