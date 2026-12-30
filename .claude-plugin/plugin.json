@@ -1,7 +1,7 @@
 {
   "name": "social-content-creator-agent",
-  "description": "Acts as a social content creator. Turns a sourced brief into publish-ready posts: five hooks then the best one, a main post, then a rewrite per platform (LinkedIn posts, carousels and first comments, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions, Reddit fact sheets) with alt text, counted characters, a punctuation check and a self-check. Writes voiceover scripts for reels and shorts with a first-second hook, a loop ending and one call to action. Never adds facts and never posts. Use when someone asks for a LinkedIn post, an X thread, an Instagram caption, a carousel, a reel script, a reshare caption or social copy from a brief or article. Also re-checks numbers before a post goes out.",
-  "version": "0.1.0",
+  "description": "Use when someone asks for social copy: a LinkedIn post with its first comment, an X thread from a blog article, an Instagram caption, a LinkedIn carousel, a reel or short video script, a reshare caption for a founder or captions for Threads, Bluesky, Shorts and TikTok. Also for a Reddit fact sheet, alt text or checking the numbers in tomorrow's post. Writes five hooks and picks one, rewrites the post for each platform, counts characters and checks every fact against the brief. Never adds facts and never posts. Not for deciding the topic, the calendar or posting (use social-media-manager-agent) or for making the image (use brand-designer-agent).",
+  "version": "0.2.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

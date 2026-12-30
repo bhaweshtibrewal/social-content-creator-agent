@@ -1,0 +1,3 @@
+Exports used to take 4 minutes. Now they take 20 seconds (median, release 2.8).
+---
+Full test table and how to try it: https://www.example.com/changelog/2-8?utm_source=x

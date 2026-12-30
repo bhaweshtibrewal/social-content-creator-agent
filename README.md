@@ -1,25 +1,101 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Social Content Creator Agent: Platform-ready posts, threads and captions from a brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Social Content Creator Agent: Platform-ready posts, threads and captions from a brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Social Content Creator Agent: AI social media post writer
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/social-content-creator-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/social-content-creator-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/social-content-creator-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/social-content-creator-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/social-content-creator-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/social-content-creator-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/social-content-creator-agent/SKILL.md)
+<h3>Turn one brief or article into a finished post for each platform.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/social-content-creator-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a brief with one fact, then the LinkedIn post that opens with it." width="100%"></picture></p>
 
 </div>
 
 **Social Content Creator Agent** is a free, open-source AI agent skill. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>Threads that fit</h3>
+
+<img align="right" src="assets/row-1.svg" alt="Threads that fit: a captured run" width="470">
+
+It counts the way X does, so a link is 23 characters and a post over the limit is caught.
+
+<br clear="all">
+
+<h3>The hook shows before "see more"</h3>
+
+<img align="right" src="assets/row-2.svg" alt='The hook shows before "see more": a captured run' width="470">
+
+It tells you when the first lines of a LinkedIn post run past the cut.
+
+<br clear="all">
+
+<h3>Facts are opened, not remembered</h3>
+
+<img align="right" src="assets/row-3.svg" alt="Facts are opened, not remembered: quoted from the worked example" width="470">
+
+It opens the source of every number again and says so in the hand-back.
+
+<br clear="all">
+
+<h3>Five hooks, one picked</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Five hooks, one picked: quoted from the worked example" width="470">
+
+You see the first lines it tried and why one won.
+
+<br clear="all">
+
+**What it won't do:** deciding the topic, the calendar or posting (use the [Social Media Manager Agent](https://github.com/bhaweshtibrewal/social-media-manager-agent)) or making the image (use the [Brand Designer Agent](https://github.com/bhaweshtibrewal/brand-designer-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The agent works like a social content creator. It:
+
+1. Reads the brief and opens every source before writing.
+2. Writes five hooks and picks the most specific true one.
+3. Writes the main post, then rewrites it for each platform: first comment, X thread, Instagram caption and reshare
+   caption.
+4. Picks an approved visual template or writes a request for a designer.
+5. Re-checks changeable numbers the day before.
+6. Runs a self-check (truth, one idea, character counts, alt text, links, banned words) and fills the content tracker row.
+7. Covers LinkedIn posts and carousels, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions. For
+   Reddit it writes a fact sheet for a person, never a ready post.
+8. Counts characters with `scripts/count_chars.py`: X with URLs as 23, and the LinkedIn hook against the see-more cut.
+9. **Short video scripts.** Voiceover scripts for reels and shorts: a first-second hook, one promise, a numbered body, proof on screen, an ending that loops into the start and one call to action, judged on saves and shares.
+10. **Punctuation house style.** `count_chars.py` flags em dashes and possible serial commas as warnings. Each rule
+   can be switched off per project.
+
+It uses only the brief's facts and never posts. Hook patterns, platform formats, the carousel template, the
+self-check and one invented worked example are in `skills/social-content-creator-agent/references/`.
+
+</details>
+
+<details>
+<summary><b>Repeat the runs on this page</b></summary>
+
+Every terminal on this page is a captured run of the files in this repo. Nothing in it was edited, long lines are only
+wrapped. To repeat them:
+
+```bash
+git clone https://github.com/bhaweshtibrewal/social-content-creator-agent
+cd social-content-creator-agent/examples
+python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x before/thread.txt
+python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x after/thread.txt
+python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py linkedin linkedin.txt
+```
+
+</details>
 
 ## Quick install
 
@@ -45,26 +121,39 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The agent works like a social content creator. It:
+## First run
 
-1. Reads the brief and opens every source before writing.
-2. Writes five hooks and picks the most specific true one.
-3. Writes the main post, then rewrites it for each platform: first comment, X thread, Instagram caption and reshare
-   caption.
-4. Picks an approved visual template or writes a request for a designer.
-5. Re-checks changeable numbers the day before.
-6. Runs a self-check (truth, one idea, character counts, alt text, links, banned words) and fills the content tracker row.
-7. Covers LinkedIn posts and carousels, X threads, Instagram, Threads, Bluesky, Shorts and TikTok captions. For
-   Reddit it writes a fact sheet for a person, never a ready post.
-8. Counts characters with `scripts/count_chars.py`: X with URLs as 23, and the LinkedIn hook against the see-more cut.
-9. **Short video scripts.** Voiceover scripts for reels and shorts: a first-second hook, one promise, a numbered body, proof on screen, an ending that loops into the start and one call to action, judged on saves and shares.
-10. **Punctuation house style.** `count_chars.py` flags em dashes and possible serial commas as warnings. Each rule
-   can be switched off per project.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/social-content-creator-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It reads your channels, voice guide and recent posts, then asks which house punctuation rules apply and where the LinkedIn cut sits. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-It uses only the brief's facts and never posts. Hook patterns, platform formats, the carousel template, the
-self-check and one invented worked example are in `skills/social-content-creator-agent/references/`.
+## How it works
+
+1. The skill is one folder: `skills/social-content-creator-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is Markdown plus one standard-library script (`scripts/count_chars.py`) that only reads the files you
+   give it. No binary, no background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Work in short, plain sentences.
+- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
+- Never invent facts, numbers or quotes. Use only the facts in the brief, each with its source.
+- If the post needs a fact the brief does not have, stop and ask. Do not fill the gap.
+- One post, one idea: the brief's one point.
+- Visuals come from an approved template or from a brand designer. Never improvise the brand look.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -92,31 +181,10 @@ Turn docs/setup-guide.md into an 8-slide LinkedIn carousel with alt text, then c
 Write a 40-second reel script from this brief with a hook, a numbered body and a loop ending.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/social-content-creator-agent/SKILL.md` plus 6 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is Markdown plus one standard-library script (`scripts/count_chars.py`) that only reads the files you
-   give it. No binary, no background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Work in short, plain sentences.
-- Ask only what you need. If the brief gave enough, go ahead and say what you assumed.
-- Never invent facts, numbers or quotes. Use only the facts in the brief, each with its source.
-- If the post needs a fact the brief does not have, stop and ask. Do not fill the gap.
-- One post, one idea: the brief's one point.
-- Visuals come from an approved template or from a brand designer. Never improvise the brand look.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/social-content-creator-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It reads your channels, voice guide and recent posts, then asks which house punctuation rules apply and where the LinkedIn cut sits. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -124,7 +192,7 @@ Social Content Creator Agent is one folder in the open Agent Skills format (`ski
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install social-content-creator-agent@xtarvrse-skills` or copy `skills/social-content-creator-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install social-content-creator-agent@bhaweshtibrewal` or copy `skills/social-content-creator-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/social-content-creator-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -147,15 +215,20 @@ mkdir -p ~/.agents/skills && cp -R social-content-creator-agent/skills/social-co
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Social Content Creator Agent?
 
-Social Content Creator Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts.
+Social Content Creator Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts.
 
 ### Is Social Content Creator Agent a Claude skill?
 
-Yes. Social Content Creator Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Social Content Creator Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Social Content Creator Agent work with ChatGPT and Gemini?
 
@@ -177,13 +250,18 @@ Run `npx skills add bhaweshtibrewal/social-content-creator-agent`. The other rou
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install social-content-creator-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install social-content-creator-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -215,6 +293,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -228,7 +311,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -245,6 +328,8 @@ pip install skills-ref && agentskills validate skills/social-content-creator-age
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -264,4 +349,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Social Content Creator Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

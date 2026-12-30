@@ -1,0 +1,3 @@
+Over the past quarter our team has been looking closely at the way operations leads export their records. We talked to customers and read support tickets. We measured each step. Today we want to tell you what we found.
+
+Exports now take 20 seconds.
