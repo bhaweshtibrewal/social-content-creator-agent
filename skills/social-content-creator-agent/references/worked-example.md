@@ -8,6 +8,7 @@ Invented brief, invented numbers. It shows the full output block with the self-c
 POST ID: SC-014
 One point: exports that used to take minutes now finish in seconds.
 Facts: median export time fell from 4 minutes to 20 seconds (source: release notes 2.8, performance table).
+Exports of a full quarter run in the background (source: release notes 2.8).
 Audience: operations leads at small companies.
 Action: try the new export. Link: https://www.example.com/changelog/2-8?utm_source=linkedin
 Visual: approved "result" template. Channels: LinkedIn, X, Instagram.
@@ -19,7 +20,7 @@ Visual: approved "result" template. Channels: LinkedIn, X, Instagram.
 2. "We rebuilt exports from scratch."
 3. "Stop waiting for your export to finish."
 4. "Faster exports are here."
-5. "What would you do with 4 extra minutes per export?"
+5. "What would you do with almost 4 extra minutes per export?"
 
 ## The output block
 
