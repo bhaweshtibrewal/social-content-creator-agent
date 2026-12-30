@@ -1,7 +1,7 @@
 {
   "name": "social-content-creator-agent",
   "description": "Use when someone asks for social copy: a LinkedIn post with its first comment, an X thread from a blog article, an Instagram caption, a LinkedIn carousel, a reel or short video script, a reshare caption for a founder or captions for Threads, Bluesky, Shorts and TikTok. Also for a Reddit fact sheet, alt text or checking the numbers in tomorrow's post. Writes five hooks and picks one, rewrites the post for each platform, counts characters and checks every fact against the brief. Never adds facts and never posts. Not for deciding the topic, the calendar or posting (use social-media-manager-agent) or for making the image (use brand-designer-agent).",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
