@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Social Content Creator Agent: Platform-ready posts, threads and captions from a brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Social Content Creator Agent: Five questions, then a post where every number, name and quote is yours. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Social Content Creator Agent: AI social media post writer
 
-<h3>Turn one brief or article into a finished post for each platform.</h3>
+<h3>Five questions, then a post where every number, name and quote is yours.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a brief with one fact, then the LinkedIn post that opens with it." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of source_check.py on two invented drafts: five made-up things in the first, none in the post from the founder's answers." width="100%"></picture></p>
 
 </div>
 
@@ -23,9 +23,17 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
+<h3>From your answers, not from a template</h3>
+
+<img align="right" src="assets/row-1.svg" alt="From your answers, not from a template: quoted from the worked example" width="470">
+
+The first line is the thing that surprised you, with your own number next to it.
+
+<br clear="all">
+
 <h3>Threads that fit</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Threads that fit: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="Threads that fit: a captured run" width="470">
 
 It counts the way X does, so a link is 23 characters and a post over the limit is caught.
 
@@ -33,29 +41,13 @@ It counts the way X does, so a link is 23 characters and a post over the limit i
 
 <h3>The hook shows before "see more"</h3>
 
-<img align="right" src="assets/row-2.svg" alt='The hook shows before "see more": a captured run' width="470">
+<img align="right" src="assets/row-3.svg" alt='The hook shows before "see more": a captured run' width="470">
 
 It tells you when the first lines of a LinkedIn post run past the cut.
 
 <br clear="all">
 
-<h3>Facts are opened, not remembered</h3>
-
-<img align="right" src="assets/row-3.svg" alt="Facts are opened, not remembered: quoted from the worked example" width="470">
-
-It opens the source of every number again and says so in the hand-back.
-
-<br clear="all">
-
-<h3>Five hooks, one picked</h3>
-
-<img align="right" src="assets/row-4.svg" alt="Five hooks, one picked: quoted from the worked example" width="470">
-
-You see the first lines it tried and why one won.
-
-<br clear="all">
-
-**What it won't do:** planning the week, the calendar or posting (use the [Social Media Manager Agent](https://github.com/bhaweshtibrewal/social-media-manager-agent)) or making the image (use the [Brand Designer Agent](https://github.com/bhaweshtibrewal/brand-designer-agent)).
+**What it won't do:** planning the week, replies or posting (use the [Social Media Manager Agent](https://github.com/bhaweshtibrewal/social-media-manager-agent)) or making the image (use the [Brand Designer Agent](https://github.com/bhaweshtibrewal/brand-designer-agent)).
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
@@ -111,6 +103,7 @@ wrapped. To repeat them:
 git clone https://github.com/bhaweshtibrewal/social-content-creator-agent
 cd social-content-creator-agent/examples
 python3 -I ../skills/social-content-creator-agent/scripts/source_check.py interview/draft-1.txt --notes interview/notes.txt
+python3 -I ../skills/social-content-creator-agent/scripts/source_check.py interview/draft-2.txt --notes interview/notes.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x before/thread.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py x after/thread.txt
 python3 -I ../skills/social-content-creator-agent/scripts/count_chars.py linkedin linkedin.txt
