@@ -19,28 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Social Content Creator Agent** is a free, open-source AI agent skill. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Social Content Creator Agent** is a free, open-source AI agent skill. It asks five questions, writes the post from your answers and names every number, name and quote your notes do not have. It also writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-<h3>Five questions, then a post only you could write</h3>
-
-It interviews you first: five questions, your exact words. It has thirty worked first lines, weak next to strong, sorted by what
-you have. Then a script reads the draft against your answers and names what is made up. A captured run on
-`examples/interview/` (invented):
-
-```text
-$ python3 source_check.py draft-1.txt --notes notes.txt
-line 1: number not in your notes: 30
-line 1: claim not in your notes: studies show
-line 3: number not in your notes: 85
-line 5: quote not in your notes: This tool changed my business and my life
-line 5: name not in your notes: Dana Ferreira
-looked up 3 number(s), 1 name(s), 1 quote(s): 5 thing(s) without a source
-
-$ python3 source_check.py draft-2.txt --notes notes.txt
-looked up 9 number(s), 3 name(s), 2 quote(s): 0 thing(s) without a source
-```
 
 <h3>Threads that fit</h3>
 
@@ -78,6 +59,25 @@ You see the first lines it tried and why one won.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
+
+### Five questions, then a post only you could write
+
+It interviews you first: five questions, your exact words. It has thirty worked first lines, weak next to strong, sorted by what
+you have. Then a script reads the draft against your answers and names what is made up. A captured run on
+`examples/interview/` (invented):
+
+```text
+$ python3 source_check.py draft-1.txt --notes notes.txt
+line 1: number not in your notes: 30
+line 1: claim not in your notes: studies show
+line 3: number not in your notes: 85
+line 5: quote not in your notes: This tool changed my business and my life
+line 5: name not in your notes: Dana Ferreira
+looked up 3 number(s), 1 name(s), 1 quote(s): 5 thing(s) without a source
+
+$ python3 source_check.py draft-2.txt --notes notes.txt
+looked up 9 number(s), 3 name(s), 2 quote(s): 0 thing(s) without a source
+```
 
 The agent works like a social content creator. With no brief it asks five questions first (`references/hooks-playbook.md`)
 and checks the draft against the answers (`scripts/source_check.py`). It:
@@ -247,7 +247,7 @@ Helper scripts run only where the agent can run code. The Gemini app and the Cla
 
 ### What is Social Content Creator Agent?
 
-Social Content Creator Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts.
+Social Content Creator Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It asks five questions, writes the post from your answers and names every number, name and quote your notes do not have. It also writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts.
 
 ### Is Social Content Creator Agent a Claude skill?
 
