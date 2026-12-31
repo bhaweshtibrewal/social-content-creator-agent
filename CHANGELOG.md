@@ -2,6 +2,12 @@
 
 All notable changes to Social Content Creator Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- The page has a new title: "Social Content Creator: posts that sound like you, with facts that are yours". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.0
 
 - `references/hooks-playbook.md` is new: a five-question interview that gets the raw material out of a founder and thirty first lines, weak next to strong, sorted by what you have.
