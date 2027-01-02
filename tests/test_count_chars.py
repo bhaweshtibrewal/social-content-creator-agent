@@ -72,3 +72,38 @@ def test_style_lines_never_change_the_exit_code():
     assert cc.main(["x", path, "--long-dash", "allow", "--serial-comma", "off"], out=quiet) == 0
     assert "STYLE" not in quiet.getvalue()
     assert cc.main(["x", path, "--serial-comma", "maybe"], out=io.StringIO()) == 2
+
+
+def test_linkedin_hook_is_at_most_three_lines():
+    lines = ["Line %d of a post written with single line breaks only." % n for n in range(1, 9)]
+    buf = io.StringIO()
+    assert cc.main(["linkedin", _file("\n".join(lines))], out=buf) == 0
+    assert "hook: %d chars" % len("\n".join(lines[:3])) in buf.getvalue()
+
+
+def test_unreadable_or_empty_files_stop_with_exit_2():
+    bad = tempfile.NamedTemporaryFile("wb", suffix=".txt", delete=False)
+    bad.write(b"\xff\xfe\x00bad")
+    bad.close()
+    for argv in (["x", bad.name], ["x", _file("")], ["linkedin", _file(" \n")]):
+        err = io.StringIO()
+        import contextlib
+        with contextlib.redirect_stderr(err):
+            assert cc.main(argv, out=io.StringIO()) == 2, argv
+        assert err.getvalue().startswith("count_chars:")
+
+
+def test_saved_long_dash_allow_drops_the_em_dash_line():
+    import os
+    with tempfile.TemporaryDirectory() as tmp:
+        os.makedirs(os.path.join(tmp, ".crew"))
+        prof = os.path.join(tmp, ".crew", "profile.md")
+        with open(prof, "w", encoding="utf-8") as fh:
+            fh.write("long_dash: allow\n")
+        post = _file("A post " + chr(0x2014) + " with a long dash.")
+        buf = io.StringIO()
+        assert cc.main(["x", post, "--profile", prof], out=buf) == 0
+        assert "em dash" not in buf.getvalue()
+        buf = io.StringIO()
+        cc.main(["x", post], out=buf)
+        assert "em dash" in buf.getvalue()

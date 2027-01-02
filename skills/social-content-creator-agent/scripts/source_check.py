@@ -21,6 +21,9 @@ WORDS = {**{w: n for n, w in enumerate(UNITS)}, **TENS, "half": 0.5, "twice": 2,
          "thousand": 1000}
 NUMBER = re.compile(r"(?<![\w.])\d+(?:[,. ]\d{3})*(?:\.\d+)?(?!\d)")
 WORD_NUMBER = re.compile(r"\b(?:(" + "|".join(TENS) + r")[- ](" + "|".join(UNITS[1:10]) + r")|(" + "|".join(WORDS) + r"))\b", re.I)
+SCALE = {"hundred": 100, "thousand": 1000}
+COMPOUND = re.compile(r"(?<![\w.])(\d+(?:\.\d+)?|a|(?:" + "|".join(TENS) + r")[- ](?:" + "|".join(UNITS[1:10]) + r")|"
+                      + "|".join(sorted(set(UNITS[1:]) | set(TENS), key=len, reverse=True)) + r")[- ](hundred|thousand)\b", re.I)
 QUOTE = re.compile("[" + chr(0x201C) + '"]([^' + chr(0x201C) + chr(0x201D) + '"]+)[' + chr(0x201D) + '"]')
 NAME = re.compile(r"[^\W\d_][\w'&-]*")
 CLAIMS = ["the first", "the only", "the best", "the fastest", "the most", "number one", "always", "never", "nobody", "everyone", "every single",
@@ -33,13 +36,30 @@ def tidy(text):
 
 
 def numbers(text):
-    """[(as written, value)]. 1,234.50 and 1234.5 are the same, so are 3 and three. 'one' is too common to be checked."""
-    found = []
-    for m in NUMBER.finditer(text):
+    """[(as written, value)]. 1,234.50 and 1234.5 are the same, so are 3 and three, 200 and two hundred.
+    'one' is too common to be checked."""
+    found, taken = [], []
+    for m in COMPOUND.finditer(text):
+        base = m.group(1).lower()
+        if base == "a":
+            value = 1
+        elif base[0].isdigit():
+            value = float(base)
+        else:
+            value = [WORDS.get(w) for w in re.split(r"[- ]", base)]
+            value = sum(value) if None not in value else None
+        if value is not None:
+            found.append((m.group(0), float(value * SCALE[m.group(2).lower()])))
+            taken.append(m.span())
+
+    def free(m):
+        return not any(a <= m.start() < b for a, b in taken)
+
+    for m in filter(free, NUMBER.finditer(text)):
         raw = m.group(0)
         plain = re.sub(r"[, ](?=\d{3})", "", raw)
         found.append((raw, float(plain) if plain.count(".") < 2 else float(plain.replace(".", ""))))
-    for m in WORD_NUMBER.finditer(text):
+    for m in filter(free, WORD_NUMBER.finditer(text)):
         value = TENS[m.group(1).lower()] + UNITS.index(m.group(2).lower()) if m.group(1) else WORDS[m.group(3).lower()]
         if value != 1:
             found.append((m.group(0), float(value)))

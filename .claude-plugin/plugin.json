@@ -1,7 +1,7 @@
 {
   "name": "social-content-creator-agent",
   "description": "Use when someone asks for social copy: a LinkedIn post with its first comment, an X thread from a blog article, an Instagram caption, a stronger first line, a post that sounds like the person and not like a machine, a LinkedIn carousel, a reel or short video script, a reshare caption for a founder or captions for Threads, Bluesky, Shorts and TikTok. Also for a Reddit fact sheet, alt text or checking the numbers in tomorrow's post. With no brief it asks five short questions first. A script names numbers, names and quotes in a draft that the notes do not have, another counts characters. Never adds facts and never posts. Not for planning the week, replies or posting (use social-media-manager-agent) or for making the image (use brand-designer-agent).",
-  "version": "0.5.2",
+  "version": "0.5.3",
   "author": {
     "name": "Bhawesh Tibrewal"
   },

@@ -74,3 +74,11 @@ def test_shown_runs_are_real():
         assert r.returncode == code
         for f in (ROOT / "README.md", SKILL / "references" / "worked-example.md"):
             assert r.stdout.strip() in f.read_text(encoding="utf-8")
+
+
+def test_hundred_and_thousand_words_are_one_number():
+    assert kinds("two hundred shops", "200 shops") == []
+    assert kinds("200 shops", "two hundred shops") == []
+    assert kinds("Three thousand people", "3000 people") == []
+    assert kinds("a hundred shops", "100 shops") == []
+    assert kinds("two hundred shops", "300 shops") == [("number", "two hundred")]

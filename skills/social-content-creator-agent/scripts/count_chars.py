@@ -8,7 +8,8 @@ A file may hold several X posts separated by a line with only ---. Use - to read
 House punctuation style is checked too: em dashes and a possible serial (Oxford) comma are printed as STYLE lines.
 Use --long-dash allow or --serial-comma off to drop a rule (shared profile keys long_dash and serial_comma). STYLE
 lines are warnings for a person to review. They never change the exit code.
-Exit codes: 0 all within limits, 1 a post is over a limit, 2 usage error.
+The LinkedIn hook is the text before the first blank line, at most its first three lines.
+Exit codes: 0 all within limits, 1 a post is over a limit, 2 usage error or a file that is unreadable or empty.
 """
 import argparse
 import re
@@ -68,16 +69,25 @@ def split_posts(text: str):
 
 
 def linkedin_hook(text: str, cut: int):
-    """Return (characters before the first blank line, whether that hook fits before the cut)."""
-    hook = re.split(r"\n\s*\n", text.strip("\n"), maxsplit=1)[0]
+    """Return (characters before the first blank line, at most three lines, whether that hook fits before the cut).
+    LinkedIn shows about three lines before "see more", so a post with single line breaks is not one long hook."""
+    hook = "\n".join(re.split(r"\n\s*\n", text.strip("\n"), maxsplit=1)[0].split("\n")[:3])
     return len(hook), len(hook) <= cut
 
 
 def read(path: str) -> str:
-    if path == "-":
-        return sys.stdin.read()
-    with open(path, encoding="utf-8") as fh:
-        return fh.read()
+    """The file's text. An unreadable, non-UTF-8 or empty file raises ValueError: nothing was counted."""
+    try:
+        if path == "-":
+            text = sys.stdin.read()
+        else:
+            with open(path, encoding="utf-8-sig") as fh:
+                text = fh.read()
+    except (OSError, UnicodeDecodeError) as e:
+        raise ValueError(f"cannot read {path}: {getattr(e, 'strerror', None) or 'not plain UTF-8 text'}") from None
+    if not text.strip():
+        raise ValueError(f"{path} is empty, nothing was counted")
+    return text
 
 
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
@@ -147,7 +157,7 @@ def main(argv=None, out=sys.stdout) -> int:
     for path in args.files:
         try:
             text = read(path)
-        except OSError as err:
+        except ValueError as err:
             print(f"count_chars: {err}", file=sys.stderr)
             return 2
         if args.platform == "x":

@@ -2,6 +2,14 @@
 
 All notable changes to Social Content Creator Agent are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+Script fixes only. Each has a test that failed before and passes now.
+
+- Fixed: `source_check.py` read "two hundred" as two numbers (2 and 100), so a draft that said "two hundred shops" next to notes with "200 shops" was flagged. "Two hundred", "a hundred" and "three thousand" are now one number each.
+- Fixed: `count_chars.py linkedin` counted a post written with single line breaks as one long hook. The hook is now the text before the first blank line, at most its first three lines, as LinkedIn shows it.
+- Fixed: `count_chars.py` counted an empty file as fine and stopped with a Python error on a file that is not plain UTF-8 text. Both now exit 2 with a plain message, since nothing was counted.
+
 ## v0.5.2
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.
