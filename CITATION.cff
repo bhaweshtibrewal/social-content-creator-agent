@@ -2,15 +2,15 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it using the metadata below."
 type: software
 title: "Social Content Creator Agent"
-abstract: "Social Content Creator Agent: AI social media post writer. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+abstract: "Social Content Creator Agent: AI social media post writer. It writes platform-ready social posts from a brief: hooks, LinkedIn posts, X threads, Instagram captions and reshare captions, using only sourced facts. Works in any AI assistant or agent that loads Agent Skills or reads AGENTS.md. Free and open source under Apache-2.0."
 authors:
   - given-names: "Bhawesh"
     family-names: "Tibrewal"
 repository-code: "https://github.com/bhaweshtibrewal/social-content-creator-agent"
 url: "https://github.com/bhaweshtibrewal/ai-agents"
 license: Apache-2.0
-version: "0.5.1"
-date-released: 2027-01-01
+version: "0.5.2"
+date-released: 2027-01-02
 keywords:
   - "AI social media post writer"
   - "LinkedIn post writer"
@@ -18,12 +18,7 @@ keywords:
   - "Instagram caption writer"
   - "social media hooks"
   - "sourced social posts"
-  - "Claude Code skill for content"
+  - "AI agent skill for content"
   - "AI agent skill"
   - "Agent Skills format"
-  - "Claude skill"
-  - "Claude Code skill"
-  - "ChatGPT skill"
-  - "Gemini skill"
-  - "Codex skill"
   - "AGENTS.md"
